@@ -21,9 +21,12 @@ public class SwaggerConfig {
 
         return new OpenAPI()
                 .info(new Info()
-                        .title("Exam Template API")
+                        .title("Rwanda Government ERP – Payroll Management API")
                         .version("1.0")
-                        .description("Generic NE Exam Template – Rename entities and endpoints to match your exam scenario."))
+                        .description("Backend API for Rwanda Government ERP Payroll Management System. "
+                                + "Roles: ROLE_MANAGER (create employees, process payroll), "
+                                + "ROLE_ADMIN (approve payroll), "
+                                + "ROLE_EMPLOYEE (view own payslip, download payslip, view pending salary)."))
                 .addSecurityItem(new SecurityRequirement().addList(securitySchemeName))
                 .components(new Components()
                         .addSecuritySchemes(securitySchemeName,

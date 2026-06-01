@@ -45,7 +45,7 @@ public class AuthService {
         user.setFirstName(request.getFirstName());
         user.setLastName(request.getLastName());
         user.setPhone(request.getPhone());
-        user.setRole("ROLE_USER"); // Default role
+        user.setRole("ROLE_EMPLOYEE");
 
         userRepository.save(user);
         log.info("User registered: {}", user.getEmail());
