@@ -1,5 +1,5 @@
 import React, { createContext, useContext, useEffect, useState } from 'react';
-import { login as apiLogin, signup as apiSignup, LoginData, SignupData, AuthResponse } from '../api/authApi';
+import { login as apiLogin, LoginData, AuthResponse } from '../api/authApi';
 
 export interface UserInfo { email: string; fullName: string; role: string }
 
@@ -8,8 +8,9 @@ interface AuthContextType {
   token: string | null;
   isAuthenticated: boolean;
   isAdmin: boolean;
+  isManager: boolean;
+  isEmployee: boolean;
   login: (d: LoginData) => Promise<void>;
-  signup: (d: SignupData) => Promise<void>;
   logout: () => void;
 }
 
@@ -32,8 +33,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     localStorage.setItem('user', JSON.stringify(u));
   };
 
-  const login  = async (d: LoginData)  => { const r = await apiLogin(d);  persist(r.data); };
-  const signup = async (d: SignupData) => { const r = await apiSignup(d); persist(r.data); };
+  const login = async (d: LoginData) => { const r = await apiLogin(d); persist(r.data); };
 
   const logout = () => {
     setToken(null); setUser(null);
@@ -45,8 +45,10 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     <AuthContext.Provider value={{
       user, token,
       isAuthenticated: !!token,
-      isAdmin: user?.role === 'ROLE_ADMIN',
-      login, signup, logout,
+      isAdmin:    user?.role === 'ROLE_ADMIN',
+      isManager:  user?.role === 'ROLE_MANAGER',
+      isEmployee: user?.role === 'ROLE_EMPLOYEE',
+      login, logout,
     }}>
       {children}
     </AuthContext.Provider>
